@@ -3,6 +3,10 @@
 All notable changes to Guru SimpleBackup are documented here. This mirrors the
 `== Changelog ==` section of the plugin's own `readme.txt`.
 
+## 0.7.2
+
+* Fixed: restoring a backup that is stored only on the SFTP server never got past "Fetching the backup". The backup was copied back, then the plugin looked for it again, still found it only on the SFTP server and started the download from the beginning, over and over, without restoring anything or touching the site. It now goes straight on to checking the copy it has just fetched, then restores as usual. Every backup on a site with "keep a copy on this server" switched off was affected. A restore stuck like this can be stopped with the Stop button or `wp simple-backup cancel`, and then started again after the update.
+
 ## 0.7.1
 
 * Fixed: a backup that stopped halfway for no reason the log could give — "Stopped unexpectedly and was not resumed", even though the server and its scheduler were working — is now carried on. The cause on the sites it was found on was that the scheduled event that continues a backup after each step was lost between two steps, so a job that had saved its progress cleanly was left with nothing to run it and was given up on fifteen minutes later. The plugin now notices within a few minutes, continues from the progress it saved, and says "Resumed after the next pass went missing" in the log. It does this at most five times for one backup, and never for a backup whose step was cut off part way (a killed process), which is still marked as failed as before — carrying on from the middle of such a step could put the same data in the archive twice. A restore is handled the same way.
