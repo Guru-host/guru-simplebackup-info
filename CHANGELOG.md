@@ -3,6 +3,10 @@
 All notable changes to Guru SimpleBackup are documented here. This mirrors the
 `== Changelog ==` section of the plugin's own `readme.txt`.
 
+## 0.7.3
+
+* Security: the bundled SFTP library, phpseclib, is updated from 3.0.56 to 3.0.60, which fixes published vulnerabilities, one of them critical. Update if you store backups on an SFTP server. Nothing else changes: settings, saved passwords and keys, schedules and existing backups stay as they are.
+
 ## 0.7.2
 
 * Fixed: restoring a backup that is stored only on the SFTP server never got past "Fetching the backup". The backup was copied back, then the plugin looked for it again, still found it only on the SFTP server and started the download from the beginning, over and over, without restoring anything or touching the site. It now goes straight on to checking the copy it has just fetched, then restores as usual. Every backup on a site with "keep a copy on this server" switched off was affected. A restore stuck like this can be stopped with the Stop button or `wp simple-backup cancel`, and then started again after the update.
