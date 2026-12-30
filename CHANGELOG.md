@@ -3,6 +3,11 @@
 All notable changes to Guru SimpleBackup are documented here. This mirrors the
 `== Changelog ==` section of the plugin's own `readme.txt`.
 
+## 0.8.0
+
+* Security: the plugin now checks that your SFTP server is the same machine as last time before it logs in. Until now it logged in to whatever answered at that address, so somebody able to redirect the connection could have collected the password and the backups. The server's key is remembered at the first successful login and compared before every later one, for scheduled backups, "Back up now", restores and `wp simple-backup` alike. If it differs, the connection is refused before anything is sent, the backup is kept on this server as for any failed upload, and you are told on the plugin's screens and by the usual failure email.
+* There is nothing to do after updating: the next backup remembers the key and carries on. The Destinations tab shows it, in the form `ssh-keygen -l` prints, so you can compare it with your server. If you reinstall or replace the server, accept its new key there, or with `wp simple-backup host-key --accept`. Changing the host or port starts again with a new server.
+
 ## 0.7.3
 
 * Security: the bundled SFTP library, phpseclib, is updated from 3.0.56 to 3.0.60, which fixes published vulnerabilities, one of them critical. Update if you store backups on an SFTP server. Nothing else changes: settings, saved passwords and keys, schedules and existing backups stay as they are.
